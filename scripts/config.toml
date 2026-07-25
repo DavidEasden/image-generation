@@ -1,0 +1,14 @@
+# 在这里填写你的 API Key。
+api_key = "sk-24jlm8zPoK0LxxSatZDuxFA9DYYdr2ivaippBX98G4s5qpBa"
+
+# base_url 为空时使用 DEFAULT_BASE_URL。
+base_url = ""
+
+DEFAULT_BASE_URL = "https://localhost:3000/v1"
+GENERATIONS_ENDPOINT = "/images/generations"
+EDITS_ENDPOINT = "/images/edits"
+DEFAULT_MODEL = "gpt-image-2"
+QUALITY = "auto"
+AUTO_SIZE = "auto"
+DEFAULT_TIER = "1k"
+TIMEOUT_SECONDS = 600
