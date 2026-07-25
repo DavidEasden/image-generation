@@ -1,82 +1,81 @@
 # Image Generation
 
-一个基于 AI API 的命令行图片生成工具，支持文生图和图生图（图片编辑）。
+A command-line image generation tool powered by AI API. Supports text-to-image and image-to-image (edit) workflows.
 
-## 功能
+## Features
 
-- **文生图** (`generate`)：根据文字描述生成图片
-- **图生图** (`edit`)：基于一张或多张输入图片生成新图片
-- 支持多种分辨率（1K / 2K / 4K）和宽高比（1:1、16:9、3:4 等）
-- 自动保存图片到 `outputs/` 目录
+- **Text to Image** (`generate`): Create images from text descriptions
+- **Image to Image** (`edit`): Generate new images from one or more input images
+- Multiple resolution tiers (1K / 2K / 4K) and aspect ratios (1:1, 16:9, 3:4, etc.)
+- Auto-saves images to `outputs/` directory
 
-## 前置要求
+## Prerequisites
 
 - Python 3.7+
-- 一个兼容 OpenAI 图片 API 的服务端地址和 API key
+- An API endpoint and key compatible with the OpenAI image API
 
-## 安装
+## Installation
 
 ```bash
-# 克隆仓库
 git clone https://github.com/DavidEasden/image-generation.git
 cd image-generation
 ```
 
-无需安装第三方依赖，全部使用 Python 标准库。
+No third-party dependencies are required — only the Python standard library is used.
 
-## 配置
+## Configuration
 
-编辑 `scripts/config.toml`，填入你的 API 信息：
+Edit `scripts/config.toml` with your API credentials:
 
 ```toml
-api_key = "sk-xxx"                     # 你的 API key
-base_url = "http://localhost:3000/v1"   # API 服务地址（为空时使用 DEFAULT_BASE_URL）
+api_key = "sk-xxx"                     # Your API key
+base_url = "http://localhost:3000/v1"   # API server URL (falls back to DEFAULT_BASE_URL when empty)
 ```
 
-> ⚠️ 如果服务端使用 HTTP 而非 HTTPS，请务必在 `base_url` 或 `DEFAULT_BASE_URL` 中使用 `http://`，否则会报 SSL 错误。
+> ⚠️ If your server uses HTTP instead of HTTPS, make sure `base_url` or `DEFAULT_BASE_URL` uses `http://`, otherwise an SSL error will occur.
 
-## 使用
+## Usage
 
-### 文生图
+### Text to Image
 
 ```bash
-python3 scripts/image_generation.py generate --prompt "一只可爱的猫"
+python3 scripts/image_generation.py generate --prompt "a cute cat"
 ```
 
-指定尺寸和比例：
+Specify size and aspect ratio:
 
 ```bash
 python3 scripts/image_generation.py generate \
-  --prompt "科幻城市，黄昏" \
+  --prompt "a futuristic city at dusk" \
   --size 2k \
   --ratio 16:9
 ```
 
-### 图生图（编辑）
+### Image to Image (Edit)
 
 ```bash
 python3 scripts/image_generation.py edit \
   --image input.png \
-  --prompt "把背景改成沙滩"
+  --prompt "change the background to a beach"
 ```
 
-多张输入图片 + 可选的蒙版：
+Multiple input images with an optional mask:
 
 ```bash
 python3 scripts/image_generation.py edit \
   --image photo1.png \
   --image photo2.png \
   --mask mask.png \
-  --prompt "合并两张图片"
+  --prompt "merge these two images"
 ```
 
-### 查看可用的分辨率
+### List Available Resolutions
 
 ```bash
 python3 scripts/image_generation.py sizes
 ```
 
-输出示例：
+Example output:
 
 ```json
 {
@@ -89,18 +88,18 @@ python3 scripts/image_generation.py sizes
 }
 ```
 
-## 参数说明
+## Parameters
 
-| 参数 | 说明 | 必填 |
-|------|------|------|
-| `--prompt` | 图片描述文字 | 是 |
-| `--image` | 输入图片路径（edit 命令，可重复） | edit 命令必填 |
-| `--mask` | 蒙版图片路径 | 否 |
-| `--size` | 尺寸档位：`1k`、`2k`、`4k` | 否（与 `--ratio` 搭配使用） |
-| `--ratio` | 宽高比：`1:1`、`2:3`、`3:2`、`3:4`、`4:3`、`16:9`、`9:16` | 否 |
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| `--prompt` | Text prompt describing the image | Yes |
+| `--image` | Input image path (for `edit`, repeatable) | Required for `edit` |
+| `--mask` | Mask image path | No |
+| `--size` | Resolution tier: `1k`, `2k`, `4k` | No (requires `--ratio`) |
+| `--ratio` | Aspect ratio: `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `16:9`, `9:16` | No |
 
-未指定 `--size` 和 `--ratio` 时，使用 `auto` 由 API 自动决定尺寸。
+When neither `--size` nor `--ratio` is specified, the API decides the size automatically.
 
-## 输出
+## Output
 
-生成的图片保存在当前目录的 `outputs/` 文件夹中，文件名格式为 `YYYYMMDD_HHMMSS.png`。
+Generated images are saved in the `outputs/` folder of the current working directory. File names use the format `YYYYMMDD_HHMMSS.png`.
