@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+.opencode-trace/
+*.pyc
+__pycache__/
+outputs/
